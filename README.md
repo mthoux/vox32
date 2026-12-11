@@ -4,12 +4,16 @@
 
 Hold the button and speak: your voice is sent over the radio and played on the other unit.
 
+<img src="docs/images/prototype.jpg" alt="Breadboard prototype of one unit" width="300">
+
+*One unit, breadboard prototype. A PCB will come once everything works.*
+
 ## Status
 
 - ✅ Microphone capture
 - ✅ Speaker playback
 - ✅ Voice sent from one unit to the other
-- 🚧 Audio quality: the sound crackles (radio packets are lost)
+- 🚧 Audio quality: the sound crackles ([investigation](docs/ARCHITECTURE.md#crackling))
 - 🔜 Audio compression (ADPCM), PCB
 
 ## Hardware

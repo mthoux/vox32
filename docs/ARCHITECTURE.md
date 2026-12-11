@@ -157,6 +157,42 @@ The state machine only sees the interfaces. So it can run **on a computer** with
 
 ## Known limits
 
-- **Crackling.** 1000 packets per second with no retransmission: each lost packet makes a small click, and the receiver joins the pieces without knowing one is missing.
-- **No compression.** Raw sound is 32 KB/s. With ADPCM ([`lib/adpcm`](../lib/adpcm)) it would be 4 times fewer packets, so fewer losses.
+- **Crackling.** The sound crackles. Not solved yet: see [Crackling](#crackling).
+- **No compression.** Raw sound is 32 KB/s. With ADPCM ([`lib/adpcm`](../lib/adpcm)) it would be about 3.5 times fewer packets.
 - **One address.** If both people press at the same time, they jam each other.
+- **One unit hears the other too well.** At 1 m, the speaker of one unit is picked up by the mic of the other: acoustic feedback (larsen). Normal for walkie-talkies; test them in different rooms.
+
+## Crackling
+
+What was measured, and what is left to try.
+
+### Ruled out
+
+| Lead | Test | Result |
+|---|---|---|
+| Wi-Fi interference | moved from channel 76 to channel 2, 2 Mbps | still crackles |
+| Lost packets | RX logs `RX: <n> packets in <t> s (<rate>/s)` at the end of each reception | 1008 to 1030 packets/s, in both directions: none lost |
+| Clocks of the two boards | same log: a rate under 1000/s would mean the speaker runs dry | over 1000/s both ways: never runs dry |
+
+The rate is a bit over 1000/s because the ESP32 cannot produce 32 kHz (mic) and 16 kHz (speaker) exactly: each unit's mic is slightly faster than its speaker. The extra sound piles up in the speaker's queue (128 ms), which is fine for a few seconds of talking.
+
+### Main lead: the radio disturbs the microphone
+
+The radio module is a PA+LNA version (amplified, external antenna). When sending, it draws current peaks of around 100 mA, 1000 times per second. The mic shares the same 3.3 V supply, so it may record these dips along with the voice. The crackle would then be in the sound from the start, and sent faithfully to the other unit.
+
+On the breadboard prototype, long jumper wires also run together: the I2S (audio) clocks next to the SPI (radio) lines, all close to the radio module.
+
+### Next steps
+
+1. **Beep test:** send a pure 440 Hz tone generated in TX instead of the mic. Clean on the other side → the mic picks up the noise. Crackling too → the problem is on the receiving side (amp, speaker, supply).
+2. **Capacitor of 10 to 100 µF** between VCC and GND, as close as possible to the radio module.
+3. **Move the mic away** from the radio module and its antenna.
+4. **Shorter wires**, and keep the mic wires away from the radio wires.
+
+### For the PCB
+
+- Decoupling capacitors next to each module, a large one next to the radio.
+- A separate 3.3 V regulator for the radio, or at least a filter between the radio and the mic supply.
+- A ground plane under everything.
+- Short I2S traces, away from the SPI ones.
+- The mic as far as possible from the antenna.
