@@ -1,15 +1,17 @@
-"""Lets PlatformIO upload on macOS.
+"""Lets PlatformIO upload and monitor on macOS.
 
 macOS's built-in driver for the CP2102 USB chip rejects the standard command for
 setting the serial speed ("termios.error: Invalid argument"). macOS has its own
 command for it (IOSSIOSPEED), which works.
 
-platformio.ini loads this file as an extra script: the upload then runs this file
-instead of esptool. When run, it applies the fix, then starts esptool.
+- Upload: platformio.ini loads this file as an extra script, so the upload runs
+  this file instead of esptool. It applies the fix, then starts esptool.
+- Monitor: run `~/.platformio/penv/bin/python tools/mac_serial.py`. It applies the
+  fix, then starts `pio device monitor`.
 """
 
 if __name__ == "__main__":
-    # Started by the upload: fix the speed command, then run esptool
+    # Fix the speed command, then run esptool (upload) or the monitor
     # (imports stay here: PlatformIO shares this file's names with its own build script)
     import fcntl
     import os
@@ -29,12 +31,17 @@ if __name__ == "__main__":
 
     termios.tcsetattr = tcsetattr
 
-    esptool = os.environ["ESPTOOL"]
-    sys.path.insert(0, os.path.dirname(esptool))
-    sys.argv[0] = esptool
-    runpy.run_path(esptool, run_name="__main__")
+    if "ESPTOOL" in os.environ:  # started by the upload
+        esptool = os.environ["ESPTOOL"]
+        sys.path.insert(0, os.path.dirname(esptool))
+        sys.argv[0] = esptool
+        runpy.run_path(esptool, run_name="__main__")
+    else:  # started by hand
+        from platformio.__main__ import main
+        sys.argv = ["pio", "device", "monitor"] + sys.argv[1:]
+        sys.exit(main())
 else:
     # Loaded by PlatformIO (extra_scripts): upload through this file
     Import("env")
     env["ENV"]["ESPTOOL"] = env.subst("$UPLOADER")
-    env.Replace(UPLOADER=env.subst("$PROJECT_DIR/tools/mac_upload.py"))
+    env.Replace(UPLOADER=env.subst("$PROJECT_DIR/tools/mac_serial.py"))

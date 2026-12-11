@@ -21,8 +21,7 @@ Esp32Speaker espSpeaker(PIN_BCLK, PIN_LRC, PIN_DIN);
 Controller controller(espPanel, espRadio, espMicro, espSpeaker);
 
 void setup() {
-    Serial.setTxBufferSize(8192);
-    Serial.begin(460800);
+    Serial.begin(115200);
     delay(200);
 
     // Start the hardware: log only what fails

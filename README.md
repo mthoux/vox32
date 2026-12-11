@@ -88,4 +88,8 @@ pio run -t upload
 
 Flash the same firmware on both units.
 
-> **macOS:** the built-in CP2102 USB driver refuses the usual way of setting the serial speed. [`tools/mac_upload.py`](tools/mac_upload.py) works around it, automatically.
+> **macOS:** the built-in CP2102 USB driver refuses the usual way of setting the serial speed. [`tools/mac_serial.py`](tools/mac_serial.py) works around it: automatically for the upload, and for the serial monitor with:
+>
+> ```bash
+> ~/.platformio/penv/bin/python tools/mac_serial.py
+> ```
