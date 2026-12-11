@@ -50,4 +50,5 @@ public:
     IOutput& getOutput() { return output; }
     IRadio&  getRadio()  { return radio;  }
     IMicro&  getMicro()  { return micro;  }
+    ISpeaker& getSpeaker() { return speaker; }
 };
