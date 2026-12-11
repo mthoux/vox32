@@ -1,8 +1,20 @@
-.pio
+# PlatformIO
+.pio/
+.vscode/
+
+# macOS
 .DS_Store
-.vscode
+
+# Python (tools/)
+__pycache__/
+*.pyc
+
+
+# Audio recorded from the walkie-talkie
+recordings/
+*.raw
+
+# Personal files
 TODO
 old/
 assets/
-recordings/
-__pycache__/

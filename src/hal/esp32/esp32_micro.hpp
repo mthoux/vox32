@@ -32,14 +32,11 @@ public:
 
     bool start() override { return running = true; }
 
-    void stop() override {
-        running = false;
-        Serial.flush();
-    }
+    void stop() override { running = false; }
 
     bool available() override { return running; }
 
-    /// Reads 256 samples (512 bytes), and copies them to the PC (see tools/listen.py).
+    /// Reads 256 samples (512 bytes).
     size_t read(uint8_t* buffer, size_t maxLen) override {
         if (!running || maxLen < 512) return 0;
 
@@ -48,9 +45,6 @@ public:
 
         int16_t* samples = (int16_t*)buffer;
         for (int i = 0; i < 256; i++) samples[i] = raw[2 * i] >> 16; // 1 sample out of 2: 32 -> 16 kHz
-
-        Serial.write("\xA5\x5A");
-        Serial.write(buffer, 512);
         return 512;
     }
 };

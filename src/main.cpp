@@ -18,10 +18,10 @@
 RF24 hardwareRadio(PIN_CE, PIN_SPI_CSN);
 
 // 2. Instantiate HAL objects
-Esp32Input  espInput(PIN_BTN);
-Esp32Output espOutput(PIN_BLUE_LED, PIN_GREEN_LED);
-Esp32Radio  espRadio(hardwareRadio);
-Esp32Micro  espMicro(PIN_I2S_SCK, PIN_WS, PIN_SD);
+Esp32Input   espInput(PIN_BTN);
+Esp32Output  espOutput(PIN_BLUE_LED, PIN_GREEN_LED);
+Esp32Radio   espRadio(hardwareRadio);
+Esp32Micro   espMicro(PIN_I2S_SCK, PIN_WS, PIN_SD);
 Esp32Speaker espSpeaker(PIN_BCLK, PIN_LRC, PIN_DIN);
 
 // 3. Inject dependencies into Controller

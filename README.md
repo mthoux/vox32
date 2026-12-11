@@ -1,21 +1,89 @@
-# Vox32 - ESP32 Digital Walkie-Talkie
+# 📻 Vox32 – ESP32 Digital Walkie-Talkie
 
-Vox32 (Contraction of Voice in Latin + 32 from ESP32) is a personal hobby project exploring the idea of a digital walkie-talkie built around an ESP32.
+**Vox32** (*vox*, "voice" in Latin, + ESP32) is a hobby project: a digital walkie-talkie built around an ESP32.
 
-The goal is to create a simple device that can capture audio, send it wirelessly, and receive audio from another unit. The project is still in progress and is mainly a hardware and firmware experiment.
+Hold the button and speak: your voice is sent over the radio and played on the other unit.
+
+## Status
+
+- ✅ Microphone capture
+- ✅ Speaker playback
+- ✅ Voice sent from one unit to the other
+- 🚧 Audio quality: the sound crackles (radio packets are lost)
+- 🔜 Audio compression (ADPCM), PCB
 
 ## Hardware
 
-Material used:
+Per unit:
 
-- Antenna / radio : NRF24L01 + 3.3V adapter
-- Microphone : INMP441
-- Amplifier : MAX98357A
-- Speaker : 8 Ohm, 1W, 20 mm round
-- Controller : ESP32
+| Part | Model |
+|---|---|
+| Controller | ESP32 DevKit |
+| Radio | NRF24L01 + 3.3 V adapter |
+| Microphone | INMP441 (I2S) |
+| Amplifier | MAX98357A (I2S) |
+| Speaker | 8 Ω, 1 W, 20 mm |
+| Push-to-talk button | GPIO 21 ↔ GND |
+| LEDs | blue = receiving, green = transmitting |
 
-## Current direction
+### Wiring
 
-The architecture is still evolving, and the main difficulty at the moment is that the microphone is not working reliably.
+| Module | Pin | ESP32 |
+|---|---|---|
+| **INMP441** | VDD | 3V3 |
+| | GND, L/R | GND |
+| | SCK | 33 |
+| | WS | 25 |
+| | SD | 32 |
+| **MAX98357A** | VIN | 3V3 |
+| | GND | GND |
+| | LRC | 26 |
+| | BCLK | 27 |
+| | DIN | 22 |
+| **NRF24 adapter** | VCC | 5V |
+| | GND | GND |
+| | CE | 4 |
+| | CSN | 5 |
+| | SCK | 18 |
+| | MOSI | 23 |
+| | MISO | 19 |
+| **Button** | | 21, GND |
+| **Blue LED** | (with resistor) | 16 |
+| **Green LED** | (with resistor) | 17 |
 
-When I'm finished with the prototype, I will look into designing a PCB.
+All pins are defined in [`include/pins.hpp`](include/pins.hpp).
+
+## How it works
+
+The firmware is a state machine with three states:
+
+- **Idle**: waits for the button or a radio packet.
+- **Tx** (button held): reads the microphone (16 kHz, 16-bit) and sends the audio in 32-byte radio packets.
+- **Rx** (packets arriving): plays each packet on the speaker, and goes back to Idle after 0.2 s of silence.
+
+The hardware is hidden behind interfaces, so the logic can also run on a computer with fake devices (mocks).
+
+```
+src/
+├── main.cpp           creates the devices and runs the state machine
+├── fsm/               state machine (Idle, Tx, Rx)
+└── hal/
+    ├── interfaces/    what each device can do
+    ├── esp32/         real hardware
+    └── mock/          fake hardware, for tests on a computer
+lib/adpcm/             audio compression (not used yet)
+test/                  tests on a computer
+tools/                 scripts
+```
+
+## Build and upload
+
+With [PlatformIO](https://platformio.org/):
+
+```bash
+pio run -t upload
+```
+
+Flash the same firmware on both units.
+
+> **macOS:** the built-in CP2102 USB driver refuses the usual way of setting the serial speed. `tools/pio_upload.py` makes the upload go through `tools/mac_serial.py`, which works around it.

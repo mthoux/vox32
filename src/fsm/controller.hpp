@@ -46,9 +46,9 @@ public:
      */
     State* getCurrentState() const { return currentState; }
 
-    IInput&  getInput()  { return input;  }
-    IOutput& getOutput() { return output; }
-    IRadio&  getRadio()  { return radio;  }
-    IMicro&  getMicro()  { return micro;  }
+    IInput&   getInput()  { return input;  }
+    IOutput&  getOutput() { return output; }
+    IRadio&   getRadio()  { return radio;  }
+    IMicro&   getMicro()  { return micro;  }
     ISpeaker& getSpeaker() { return speaker; }
 };
