@@ -12,10 +12,10 @@
 #include "hal/esp32/esp32_speaker.hpp"
 
 // 1. Instantiate HAL objects
-Esp32Panel   espPanel(PIN_BTN, PIN_BLUE_LED, PIN_GREEN_LED);
-Esp32Radio   espRadio(PIN_CE, PIN_SPI_CSN, PIN_SPI_SCK, PIN_SPI_MISO, PIN_SPI_MOSI);
-Esp32Micro   espMicro(PIN_I2S_SCK, PIN_WS, PIN_SD);
-Esp32Speaker espSpeaker(PIN_BCLK, PIN_LRC, PIN_DIN);
+Esp32Panel   espPanel(PIN_BUTTON, PIN_BLUE_LED, PIN_GREEN_LED);
+Esp32Radio   espRadio(PIN_RADIO_CE, PIN_RADIO_CSN, PIN_SPI_SCK, PIN_SPI_MISO, PIN_SPI_MOSI);
+Esp32Micro   espMicro(PIN_MIC_SCK, PIN_MIC_WS, PIN_MIC_SD);
+Esp32Speaker espSpeaker(PIN_AMP_BCLK, PIN_AMP_LRC, PIN_AMP_DIN);
 
 // 2. Inject dependencies into Controller
 Controller controller(espPanel, espRadio, espMicro, espSpeaker);

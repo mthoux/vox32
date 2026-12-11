@@ -1,6 +1,9 @@
 # 📻 Vox32 – ESP32 Digital Walkie-Talkie
 
-[![CI](https://github.com/mthoux/vox32/actions/workflows/ci.yml/badge.svg)](https://github.com/mthoux/vox32/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/mthoux/vox32/ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/mthoux/vox32/actions/workflows/ci.yml)
+![ESP32](https://img.shields.io/badge/ESP32-Arduino-E7352C?style=flat-square&logo=espressif&logoColor=white)
+![PlatformIO](https://img.shields.io/badge/PlatformIO-F5822A?style=flat-square&logo=platformio&logoColor=white)
+![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C?style=flat-square&logo=cplusplus&logoColor=white)
 
 **Vox32** (*vox*, "voice" in Latin, + ESP32) is a hobby project: a digital walkie-talkie built around an ESP32.
 

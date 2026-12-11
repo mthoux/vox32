@@ -1,6 +1,6 @@
 #include "adpcm.hpp"
 
-// Tables de constantes officielles de la norme IMA ADPCM
+// Constant tables from the IMA ADPCM standard
 static const int indexTable[16] = {
     -1, -1, -1, -1, 2, 4, 6, 8,
     -1, -1, -1, -1, 2, 4, 6, 8
@@ -34,7 +34,7 @@ void adpcm_encode(const int16_t* pcm_in, uint8_t* adpcm_out, size_t num_samples,
         if (diff >= step >> 1) { delta |= 2; diff -= step >> 1; }
         if (diff >= step >> 2) { delta |= 1; }
 
-        // Mettre à jour la prédiction
+        // Update the prediction
         int vpdiff = (step >> 3);
         if (delta & 4) vpdiff += step;
         if (delta & 2) vpdiff += (step >> 1);
@@ -43,11 +43,11 @@ void adpcm_encode(const int16_t* pcm_in, uint8_t* adpcm_out, size_t num_samples,
         if (sign) val -= vpdiff;
         else val += vpdiff;
 
-        // Saturation 16 bits
+        // Clamp to 16 bits
         if (val > 32767) val = 32767;
         else if (val < -32768) val = -32768;
 
-        // Mise à jour de l'index
+        // Update the step index
         index += indexTable[delta];
         if (index < 0) index = 0;
         if (index > 88) index = 88;
@@ -55,7 +55,7 @@ void adpcm_encode(const int16_t* pcm_in, uint8_t* adpcm_out, size_t num_samples,
 
         delta |= sign;
 
-        // On empaquète 2 nibbles (4-bit) dans 1 octet (8-bit)
+        // Pack 2 nibbles (4 bits) into 1 byte
         if (i % 2 == 0) {
             adpcm_out[i / 2] = delta & 0x0F;
         } else {

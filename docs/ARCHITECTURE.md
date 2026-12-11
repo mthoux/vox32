@@ -20,8 +20,8 @@ Both units run **the same firmware**. Each one can talk or listen, but not both 
 Before `setup()`, each device is created as an object, then handed to the `Controller`:
 
 ```cpp
-Esp32Micro   espMicro(PIN_I2S_SCK, PIN_WS, PIN_SD);
-Esp32Speaker espSpeaker(PIN_BCLK, PIN_LRC, PIN_DIN);
+Esp32Micro   espMicro(PIN_MIC_SCK, PIN_MIC_WS, PIN_MIC_SD);
+Esp32Speaker espSpeaker(PIN_AMP_BCLK, PIN_AMP_LRC, PIN_AMP_DIN);
 ...
 Controller controller(espPanel, espRadio, espMicro, espSpeaker);
 ```

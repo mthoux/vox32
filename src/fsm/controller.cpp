@@ -8,8 +8,6 @@ void Controller::init(State& initialState) {
 void Controller::update(float dt) {
     if (!currentState) return;
 
-    time_elapsed += dt;
-
     currentState->update(*this, dt);
 }
 

@@ -8,12 +8,10 @@
 #include "hal/interfaces/i_speaker.hpp"
 
 #include "state.hpp"
-#include "pins.hpp"
 
 class Controller {
 private:
     State* currentState = nullptr;
-    float time_elapsed = 0;
 
     IPanel& panel;
     IRadio& radio;
