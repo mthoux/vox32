@@ -6,16 +6,21 @@
 class Esp32Radio : public IRadio {
 private:
     RF24& rf24;
+    bool ready = false;
 
 public:
     /// @brief Constructor wrapping the physical RF24 hardware instance.
     /// @param radioHardware Reference to the configured RF24 object.
     explicit Esp32Radio(RF24& radioHardware) : rf24(radioHardware) {}
 
+    /// @brief Marks the module as usable. Until then, nothing is sent or received
+    /// (a missing NRF24 would otherwise block on every send).
+    void setReady(bool isReady) { ready = isReady; }
+
     /// @brief Checks if at least one data packet is available in the NRF24 FIFO.
     /// @return true if data is available, false otherwise.
     bool available() override {
-        return rf24.available();
+        return ready && rf24.available();
     }
 
     /// @brief Reads received bytes from the NRF24 FIFO into the target buffer.
@@ -32,6 +37,7 @@ public:
     /// @param len Size of the payload in bytes.
     /// @return true if transmission succeeded, false otherwise.
     bool send(const uint8_t* data, size_t len) override {
+        if (!ready) return false;
         rf24.stopListening();
         bool success = rf24.write(data, len);
         rf24.startListening();

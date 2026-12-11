@@ -11,7 +11,7 @@
 #include "hal/esp32/esp32_input.hpp"
 #include "hal/esp32/esp32_output.hpp"
 #include "hal/esp32/esp32_radio.hpp"
-#include "hal/mock/mock_micro.hpp"
+#include "hal/esp32/esp32_micro.hpp"
 #include "hal/mock/mock_speaker.hpp"
 
 // 1. Instantiate physical NRF24 hardware instance
@@ -21,16 +21,17 @@ RF24 hardwareRadio(PIN_CE, PIN_SPI_CSN);
 Esp32Input  espInput(PIN_BTN);
 Esp32Output espOutput(PIN_BLUE_LED, PIN_GREEN_LED);
 Esp32Radio  espRadio(hardwareRadio);
-MockMicro   mockMicro;
+Esp32Micro  espMicro(PIN_I2S_SCK, PIN_WS, PIN_SD);
 MockSpeaker mockSpeaker;
 
 // 3. Inject dependencies into Controller
-Controller controller(espInput, espOutput, espRadio, mockMicro, mockSpeaker);
+Controller controller(espInput, espOutput, espRadio, espMicro, mockSpeaker);
 
 const byte radioAddress[6] = "00001";
 
 void setup() {
-    Serial.begin(115200);
+    Serial.setTxBufferSize(8192);
+    Serial.begin(460800);
     delay(200);
 
     // Initialize inputs and outputs via HAL
@@ -47,7 +48,9 @@ void setup() {
     // Initialize SPI bus and Radio module
     SPI.begin(PIN_SPI_SCK, PIN_SPI_MOSI, PIN_SPI_MISO);
 
-    if (hardwareRadio.begin()) {
+    bool radioOk = hardwareRadio.begin();
+    espRadio.setReady(radioOk);
+    if (radioOk) {
         // NRF24 Configuration
         hardwareRadio.setPALevel(RF24_PA_LOW);
         hardwareRadio.setAutoAck(false);
@@ -61,6 +64,8 @@ void setup() {
     } else {
         Serial.println("🔴 NRF24 initialization error");
     }
+
+    espMicro.init();
 
     // Initialize FSM in IDLE state
     controller.init(StateIdle::getInstance());

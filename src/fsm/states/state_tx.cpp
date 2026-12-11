@@ -1,7 +1,6 @@
 #include "state_tx.hpp"
 #include "state_idle.hpp"
 #include "../controller.hpp"
-#include <iostream>
 #include <vector>
 
 void StateTx::enter(Controller& controller) {
@@ -28,13 +27,7 @@ void StateTx::update(Controller& controller, float dt) {
         // std::vector<uint8_t> buffer = compressAudio(buffer, bytesRead);
 
         // Send compressed data via the radio module
-        bool sendSuccess = controller.getRadio().send(buffer.data(), buffer.size());
-
-        if (sendSuccess) {
-            std::cout << "📡 " << buffer.size() << " bytes of audio transmitted!" << std::endl;
-        } else {
-            std::cerr << "⚠️ Radio transmission failed." << std::endl;
-        }
+        controller.getRadio().send(buffer.data(), buffer.size());
     }
 }
 

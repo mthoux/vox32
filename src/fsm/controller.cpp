@@ -13,8 +13,6 @@ void Controller::update(float dt) {
 
     time_elapsed += dt;
 
-    std::cout << "[CONTROLLER] Update at time: " << time_elapsed << "s" << std::endl;
-
     currentState->update(*this, dt);
 }
 
