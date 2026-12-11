@@ -1,10 +1,10 @@
 #pragma once
 
-/// @brief The walkie-talkie's front panel: the push-to-talk button and the two LEDs.
-class IPanel {
-public:
-    virtual ~IPanel() = default;
+#include "i_device.hpp"
 
+/// @brief The front panel: the push-to-talk button and the two LEDs.
+class IPanel : public IDevice {
+public:
     /// @brief true while the push-to-talk button is held.
     virtual bool isButtonPressed() = 0;
 

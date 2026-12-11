@@ -32,7 +32,7 @@ The `Controller` only knows the devices through their interfaces (`IPanel`, `IMi
 
 1. Opens the serial port (debug messages).
 2. Flashes both LEDs: "I'm starting".
-3. Starts the radio. If it does not answer, `setReady(false)` disables it so it never blocks.
+3. Starts the radio (`Esp32Radio::init()`). If it does not answer, the radio is disabled so it never blocks.
 4. Starts the microphone and the speaker.
 5. Puts the state machine in **Idle**.
 
@@ -138,6 +138,8 @@ It uses the ESP32's **second I2S peripheral** (the first one is the mic). `play(
 | `interfaces/` | **what** a device can do. An `IMicro` can `start()`, `stop()` and `read()`; the `IPanel` is the button and the two LEDs. |
 | `esp32/` | **how** the real hardware does it. |
 | `mock/` | **fake** devices, that print what they would do. |
+
+Every interface inherits from `IDevice`, so every device has the same `bool init()`: `main.cpp` calls it at startup and only logs the ones that fail.
 
 The state machine only sees the interfaces. So it can run **on a computer** with the fake devices, to test the logic without a board: that is the `native` environment in `platformio.ini`.
 

@@ -1,7 +1,6 @@
 #include "state_tx.hpp"
 #include "state_idle.hpp"
 #include "../controller.hpp"
-#include <vector>
 
 void StateTx::enter(Controller& controller) {
     controller.getPanel().setTxLed(true);
@@ -15,20 +14,10 @@ void StateTx::update(Controller& controller, float dt) {
         return;
     }
 
-    // Read audio samples from the microphone
-    constexpr std::size_t BUFFER_SIZE = 512;
-    std::vector<uint8_t> buffer(BUFFER_SIZE);
-
-    // Read actual recorded data from the microphone
-    std::size_t bytesRead = controller.getMicro().read(buffer.data(), BUFFER_SIZE);
-
-    if (bytesRead > 0) {
-        // Compress data via ADPCM
-        // std::vector<uint8_t> buffer = compressAudio(buffer, bytesRead);
-
-        // Send compressed data via the radio module
-        controller.getRadio().send(buffer.data(), buffer.size());
-    }
+    // 16 ms of sound, sent in 16 radio packets
+    int16_t samples[256];
+    size_t count = controller.getMicro().read(samples, 256);
+    if (count > 0) controller.getRadio().send((uint8_t*)samples, count * sizeof(int16_t));
 }
 
 void StateTx::exit(Controller& controller) {

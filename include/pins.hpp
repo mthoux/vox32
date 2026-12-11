@@ -3,8 +3,8 @@
 // Antenna
 constexpr uint8_t PIN_CE          = 4;
 constexpr uint8_t PIN_SPI_SCK     = 18;
-constexpr uint8_t PIN_SPI_MOSI    = 19;
-constexpr uint8_t PIN_SPI_MISO    = 23;
+constexpr uint8_t PIN_SPI_MISO    = 19;
+constexpr uint8_t PIN_SPI_MOSI    = 23;
 constexpr uint8_t PIN_SPI_CSN     = 5;
 
 // Micro

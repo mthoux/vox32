@@ -9,6 +9,8 @@ public:
     bool rxLedState = false;
     bool txLedState = false;
 
+    bool init() override { return true; }
+
     bool isButtonPressed() override { return buttonState; }
 
     void setRxLed(bool on) override {

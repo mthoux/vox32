@@ -4,17 +4,19 @@
 #include <Arduino.h>
 #include <driver/i2s.h>
 
-/// @brief INMP441 microphone: 16-bit mono PCM at 16 kHz.
+/// @brief INMP441 I2S microphone, on I2S_NUM_0.
 class Esp32Micro : public IMicro {
 private:
-    int sckPin, wsPin, sdPin;
+    static constexpr size_t MAX_SAMPLES = 256;
+
+    uint8_t sckPin, wsPin, sdPin;
     bool running = false;
-    int32_t raw[512];
+    int32_t raw[MAX_SAMPLES * 2];
 
 public:
-    Esp32Micro(int sck, int ws, int sd) : sckPin(sck), wsPin(ws), sdPin(sd) {}
+    Esp32Micro(uint8_t sck, uint8_t ws, uint8_t sd) : sckPin(sck), wsPin(ws), sdPin(sd) {}
 
-    void init() {
+    bool init() override {
         i2s_config_t config = {};
         config.mode = (i2s_mode_t)(I2S_MODE_MASTER | I2S_MODE_RX);
         config.sample_rate = 32000;
@@ -26,25 +28,23 @@ public:
 
         i2s_pin_config_t pins = {I2S_PIN_NO_CHANGE, sckPin, wsPin, I2S_PIN_NO_CHANGE, sdPin};
 
-        i2s_driver_install(I2S_NUM_0, &config, 0, nullptr);
-        i2s_set_pin(I2S_NUM_0, &pins);
+        return i2s_driver_install(I2S_NUM_0, &config, 0, nullptr) == ESP_OK
+            && i2s_set_pin(I2S_NUM_0, &pins) == ESP_OK;
     }
 
-    bool start() override { return running = true; }
+    void start() override { running = true; }
 
     void stop() override { running = false; }
 
-    bool available() override { return running; }
-
-    /// Reads 256 samples (512 bytes).
-    size_t read(uint8_t* buffer, size_t maxLen) override {
-        if (!running || maxLen < 512) return 0;
+    size_t read(int16_t* samples, size_t count) override {
+        if (!running) return 0;
+        count = min(count, MAX_SAMPLES);
 
         size_t got;
-        i2s_read(I2S_NUM_0, raw, sizeof(raw), &got, portMAX_DELAY);
+        i2s_read(I2S_NUM_0, raw, count * 2 * sizeof(int32_t), &got, portMAX_DELAY);
 
-        int16_t* samples = (int16_t*)buffer;
-        for (int i = 0; i < 256; i++) samples[i] = raw[2 * i] >> 16; // 1 sample out of 2: 32 -> 16 kHz
-        return 512;
+        // 1 sample out of 2: 32 -> 16 kHz, and 32 -> 16 bits
+        for (size_t i = 0; i < count; i++) samples[i] = raw[2 * i] >> 16;
+        return count;
     }
 };

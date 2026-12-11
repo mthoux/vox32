@@ -1,25 +1,18 @@
 #pragma once
 
+#include "i_device.hpp"
 #include <cstddef>
 #include <cstdint>
 
-class IRadio {
+/// @brief Radio: sends and receives packets of bytes.
+class IRadio : public IDevice {
 public:
-    virtual ~IRadio() = default;
-    
-    /// @brief Checks if at least one data packet is available in the buffer.
-    /// @return true if data is waiting to be read, false otherwise.
+    /// @brief true if a received packet is waiting.
     virtual bool available() = 0;
 
-    /// @brief Reads received data and copies it into the provided buffer.
-    /// @param buffer Pointer to the array that will receive the bytes.
-    /// @param maxLen Maximum size to read (e.g., 32 bytes).
-    /// @return true if the read operation succeeded, false otherwise.
-    virtual bool receive(uint8_t* buffer, size_t maxLen) = 0;
+    /// @brief Reads one received packet (`len` bytes).
+    virtual void receive(uint8_t* data, size_t len) = 0;
 
-    /// @brief Transmits a data packet over the radio network.
-    /// @param data Pointer to the data to send.
-    /// @param len Size of the data to send in bytes.
-    /// @return true if transmission succeeded, false otherwise.
+    /// @brief Sends `len` bytes. Returns false if the sending failed.
     virtual bool send(const uint8_t* data, size_t len) = 0;
 };

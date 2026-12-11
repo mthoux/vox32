@@ -1,41 +1,45 @@
 #pragma once
 
 #include "hal/interfaces/i_radio.hpp"
+#include <SPI.h>
 #include <RF24.h>
 
+/// @brief NRF24L01 radio, on the SPI bus.
 class Esp32Radio : public IRadio {
 private:
-    RF24& rf24;
-    bool ready = false;
+    RF24 rf24;
+    uint8_t sckPin, misoPin, mosiPin;
+    bool ready = false; // false if the module did not answer: nothing is sent or received
 
 public:
-    /// @brief Constructor wrapping the physical RF24 hardware instance.
-    /// @param radioHardware Reference to the configured RF24 object.
-    explicit Esp32Radio(RF24& radioHardware) : rf24(radioHardware) {}
+    Esp32Radio(uint8_t ce, uint8_t csn, uint8_t sck, uint8_t miso, uint8_t mosi)
+        : rf24(ce, csn), sckPin(sck), misoPin(miso), mosiPin(mosi) {}
 
-    /// @brief Marks the module as usable. Until then, nothing is sent or received
-    /// (a missing NRF24 would otherwise block on every send).
-    void setReady(bool isReady) { ready = isReady; }
+    bool init() override {
+        SPI.begin(sckPin, misoPin, mosiPin);
 
-    /// @brief Checks if at least one data packet is available in the NRF24 FIFO.
-    /// @return true if data is available, false otherwise.
+        ready = rf24.begin();
+        if (!ready) return false;
+
+        rf24.setPALevel(RF24_PA_LOW);
+        rf24.setAutoAck(false); // live audio: a late packet is useless, never resend
+        rf24.setRetries(0, 0);
+
+        // Both units use the same address, so each one hears the other
+        const uint8_t address[6] = "00001";
+        rf24.openWritingPipe(address);
+        rf24.openReadingPipe(1, address);
+        rf24.startListening();
+        return true;
+    }
+
     bool available() override {
         return ready && rf24.available();
     }
 
-    /// @brief Reads received bytes from the NRF24 FIFO into the target buffer.
-    /// @param buffer Pointer to the destination array.
-    /// @param maxLen Maximum number of bytes to read.
-    /// @return Always true upon reading.
-    bool receive(uint8_t* buffer, size_t maxLen) override {
-        rf24.read(buffer, maxLen);
-        return true;
-    }
+    void receive(uint8_t* data, size_t len) override { rf24.read(data, len); }
 
-    /// @brief Transmits a data packet by temporarily stopping RX, sending, and resuming RX.
-    /// @param data Pointer to the payload bytes to transmit.
-    /// @param len Size of the payload in bytes.
-    /// @return true if transmission succeeded, false otherwise.
+    /// Splits the data into 32-byte packets, then goes back to listening.
     bool send(const uint8_t* data, size_t len) override {
         if (!ready) return false;
         rf24.stopListening();
