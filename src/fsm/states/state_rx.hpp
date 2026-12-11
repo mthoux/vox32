@@ -18,5 +18,7 @@ public:
 private:
     StateRx() = default;
 
-    float silence = 0; // seconds since the last packet
+    float silence = 0;  // seconds since the last packet
+    float duration = 0; // seconds since entering RX
+    int packets = 0;    // packets received, to measure losses (1000/s expected)
 };
