@@ -5,7 +5,7 @@
 
 void StateRx::enter(Controller& controller) {
     silence = 0;
-    controller.getOutput().setRxLed(true);
+    controller.getPanel().setRxLed(true);
 
     // Start with 64 ms of silence, so the sound has no gap when a packet is late
     static const int16_t quiet[1024] = {0};
@@ -14,7 +14,7 @@ void StateRx::enter(Controller& controller) {
 
 void StateRx::update(Controller& controller, float dt) {
 
-    if(controller.getInput().isButtonPressed()) {
+    if(controller.getPanel().isButtonPressed()) {
         controller.changeState(StateTx::getInstance());
         return;
     }
@@ -36,5 +36,5 @@ void StateRx::update(Controller& controller, float dt) {
 
 void StateRx::exit(Controller& controller) {
     controller.getSpeaker().stop();
-    controller.getOutput().setRxLed(false);
+    controller.getPanel().setRxLed(false);
 }

@@ -6,20 +6,18 @@
 #include "fsm/states/state_idle.hpp"
 
 // Include Mocks instead of hardware ESP32 classes
-#include "hal/mock/mock_input.hpp"
-#include "hal/mock/mock_output.hpp"
+#include "hal/mock/mock_panel.hpp"
 #include "hal/mock/mock_radio.hpp"
 
 int main() {
     std::cout << "=== 🖥️ VOX32 FSM SIMULATION ===" << std::endl;
 
     // 1. Instantiate Mock implementations
-    MockInput  mockInput;
-    MockOutput mockOutput;
+    MockPanel  mockPanel;
     MockRadio  mockRadio;
 
     // 2. Inject dependencies into the Controller
-    Controller controller(mockInput, mockOutput, mockRadio);
+    Controller controller(mockPanel, mockRadio);
     controller.init(StateIdle::getInstance());
 
     // 3. Simulation loop (simulates 5 seconds of runtime)
@@ -31,11 +29,11 @@ int main() {
         // Interactive test scenario:
         if (i == 5) {
             std::cout << "👉 [TEST] User presses the PTT button!" << std::endl;
-            mockInput.buttonState = true;
+            mockPanel.buttonState = true;
         } 
         else if (i == 15) {
             std::cout << "👉 [TEST] User releases the PTT button!" << std::endl;
-            mockInput.buttonState = false;
+            mockPanel.buttonState = false;
         } 
         else if (i == 25) {
             std::cout << "👉 [TEST] Incoming radio packet arrives!" << std::endl;

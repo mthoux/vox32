@@ -7,7 +7,7 @@ void StateIdle::enter(Controller& controller) {}
 
 void StateIdle::update(Controller& controller, float dt) {
 
-    if(controller.getInput().isButtonPressed()) {
+    if(controller.getPanel().isButtonPressed()) {
         controller.changeState(StateTx::getInstance());
         return;
     }

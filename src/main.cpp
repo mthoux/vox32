@@ -8,8 +8,7 @@
 #include "fsm/states/state_idle.hpp"
 
 // Hardware Abstraction Layer (ESP32)
-#include "hal/esp32/esp32_input.hpp"
-#include "hal/esp32/esp32_output.hpp"
+#include "hal/esp32/esp32_panel.hpp"
 #include "hal/esp32/esp32_radio.hpp"
 #include "hal/esp32/esp32_micro.hpp"
 #include "hal/esp32/esp32_speaker.hpp"
@@ -18,14 +17,13 @@
 RF24 hardwareRadio(PIN_CE, PIN_SPI_CSN);
 
 // 2. Instantiate HAL objects
-Esp32Input   espInput(PIN_BTN);
-Esp32Output  espOutput(PIN_BLUE_LED, PIN_GREEN_LED);
+Esp32Panel   espPanel(PIN_BTN, PIN_BLUE_LED, PIN_GREEN_LED);
 Esp32Radio   espRadio(hardwareRadio);
 Esp32Micro   espMicro(PIN_I2S_SCK, PIN_WS, PIN_SD);
 Esp32Speaker espSpeaker(PIN_BCLK, PIN_LRC, PIN_DIN);
 
 // 3. Inject dependencies into Controller
-Controller controller(espInput, espOutput, espRadio, espMicro, espSpeaker);
+Controller controller(espPanel, espRadio, espMicro, espSpeaker);
 
 const byte radioAddress[6] = "00001";
 
@@ -35,15 +33,14 @@ void setup() {
     delay(200);
 
     // Initialize inputs and outputs via HAL
-    espInput.init();
-    espOutput.init();
+    espPanel.init();
 
     // Startup visual confirmation flash
-    espOutput.setRxLed(true);
-    espOutput.setTxLed(true);
+    espPanel.setRxLed(true);
+    espPanel.setTxLed(true);
     delay(300);
-    espOutput.setRxLed(false);
-    espOutput.setTxLed(false);
+    espPanel.setRxLed(false);
+    espPanel.setTxLed(false);
 
     // Initialize SPI bus and Radio module
     SPI.begin(PIN_SPI_SCK, PIN_SPI_MOSI, PIN_SPI_MISO);

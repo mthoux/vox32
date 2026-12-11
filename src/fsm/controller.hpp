@@ -2,8 +2,7 @@
 
 #include <cstdint>
 
-#include "hal/interfaces/i_input.hpp"
-#include "hal/interfaces/i_output.hpp"
+#include "hal/interfaces/i_panel.hpp"
 #include "hal/interfaces/i_radio.hpp"
 #include "hal/interfaces/i_micro.hpp"
 #include "hal/interfaces/i_speaker.hpp"
@@ -16,15 +15,14 @@ private:
     State* currentState = nullptr;
     float time_elapsed = 0;
 
-    IInput& input;
-    IOutput& output;
+    IPanel& panel;
     IRadio& radio;
     IMicro& micro;
     ISpeaker& speaker;
 
 public:
-    Controller(IInput& inputDevice, IOutput& outputDevice, IRadio& radioDevice, IMicro& microDevice, ISpeaker& speakerDevice) : 
-        input(inputDevice), output(outputDevice), radio(radioDevice), micro(microDevice), speaker(speakerDevice) {}
+    Controller(IPanel& panelDevice, IRadio& radioDevice, IMicro& microDevice, ISpeaker& speakerDevice) : 
+        panel(panelDevice), radio(radioDevice), micro(microDevice), speaker(speakerDevice) {}
 
     /**
      * @brief Initialize the controller with the starting state (e.g., StateIdle)
@@ -46,8 +44,7 @@ public:
      */
     State* getCurrentState() const { return currentState; }
 
-    IInput&   getInput()  { return input;  }
-    IOutput&  getOutput() { return output; }
+    IPanel&   getPanel()  { return panel;  }
     IRadio&   getRadio()  { return radio;  }
     IMicro&   getMicro()  { return micro;  }
     ISpeaker& getSpeaker() { return speaker; }

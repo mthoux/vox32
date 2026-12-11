@@ -4,13 +4,13 @@
 #include <vector>
 
 void StateTx::enter(Controller& controller) {
-    controller.getOutput().setTxLed(true);
+    controller.getPanel().setTxLed(true);
     controller.getMicro().start();
 }
 
 void StateTx::update(Controller& controller, float dt) {
 
-    if(!controller.getInput().isButtonPressed()) {
+    if(!controller.getPanel().isButtonPressed()) {
         controller.changeState(StateIdle::getInstance());
         return;
     }
@@ -34,5 +34,5 @@ void StateTx::update(Controller& controller, float dt) {
 void StateTx::exit(Controller& controller) {
     // send_tail_tone(); // Short end beep
     controller.getMicro().stop();
-    controller.getOutput().setTxLed(false);
+    controller.getPanel().setTxLed(false);
 }

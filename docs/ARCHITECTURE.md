@@ -23,10 +23,10 @@ Before `setup()`, each device is created as an object, then handed to the `Contr
 Esp32Micro   espMicro(PIN_I2S_SCK, PIN_WS, PIN_SD);
 Esp32Speaker espSpeaker(PIN_BCLK, PIN_LRC, PIN_DIN);
 ...
-Controller controller(espInput, espOutput, espRadio, espMicro, espSpeaker);
+Controller controller(espPanel, espRadio, espMicro, espSpeaker);
 ```
 
-The `Controller` only knows the devices through their interfaces (`IMicro`, `IRadio`...): it does not know they are ESP32 hardware. This is dependency injection (see [Hardware abstraction](#hardware-abstraction-hal)).
+The `Controller` only knows the devices through their interfaces (`IPanel`, `IMicro`, `IRadio`...): it does not know they are ESP32 hardware. This is dependency injection (see [Hardware abstraction](#hardware-abstraction-hal)).
 
 `setup()` runs once:
 
@@ -135,7 +135,7 @@ It uses the ESP32's **second I2S peripheral** (the first one is the mic). `play(
 
 | Folder | Content |
 |---|---|
-| `interfaces/` | **what** a device can do. An `IMicro` can `start()`, `stop()` and `read()`. |
+| `interfaces/` | **what** a device can do. An `IMicro` can `start()`, `stop()` and `read()`; the `IPanel` is the button and the two LEDs. |
 | `esp32/` | **how** the real hardware does it. |
 | `mock/` | **fake** devices, that print what they would do. |
 
