@@ -1,5 +1,7 @@
 # 📻 Vox32 – ESP32 Digital Walkie-Talkie
 
+[![CI](https://github.com/mthoux/vox32/actions/workflows/ci.yml/badge.svg)](https://github.com/mthoux/vox32/actions/workflows/ci.yml)
+
 **Vox32** (*vox*, "voice" in Latin, + ESP32) is a hobby project: a digital walkie-talkie built around an ESP32.
 
 Hold the button and speak: your voice is sent over the radio and played on the other unit.
