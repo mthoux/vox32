@@ -16,7 +16,7 @@ public:
      * @brief Called ONCE when entering this state.
      * Used to configure hardware (turn on LED, change RF mode, etc.)
      */
-    virtual void enter(Controller& controller) {}
+    virtual void enter(Controller&) {}
 
     /**
      * @brief Called in a LOOP as long as this state is active.
@@ -30,5 +30,5 @@ public:
      * @brief Called ONCE when exiting this state.
      * Used to clean up (stop microphone, disable amplifiers, etc.)
      */
-    virtual void exit(Controller& controller) {}
+    virtual void exit(Controller&) {}
 };

@@ -7,7 +7,7 @@ void StateTx::enter(Controller& controller) {
     controller.getMicro().start();
 }
 
-void StateTx::update(Controller& controller, float dt) {
+void StateTx::update(Controller& controller, float) {
 
     if(!controller.getPanel().isButtonPressed()) {
         controller.changeState(StateIdle::getInstance());

@@ -78,7 +78,7 @@ src/
     ├── esp32/         real hardware
     └── mock/          fake hardware, for tests on a computer
 lib/adpcm/             audio compression (not used yet)
-test/                  tests on a computer
+test/                  unit tests (state machine, ADPCM), run on a computer
 tools/                 upload fix for macOS
 ```
 
@@ -97,3 +97,11 @@ Flash the same firmware on both units.
 > ```bash
 > ~/.platformio/penv/bin/python tools/mac_serial.py
 > ```
+
+## Tests
+
+The state machine and the ADPCM codec are tested on the computer, with fake hardware ([Unity](https://github.com/ThrowTheSwitch/Unity) framework). No board needed:
+
+```bash
+pio test -e native
+```

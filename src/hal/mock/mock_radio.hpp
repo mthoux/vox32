@@ -1,16 +1,16 @@
 #pragma once
 
 #include "hal/interfaces/i_radio.hpp"
-#include <iostream>
 #include <cstring>
 
+/// @brief Fake radio for tests: queue one packet with `deliver()`, read what was sent.
 class MockRadio : public IRadio {
 public:
     uint8_t packet[32] = {0};
     bool packetWaiting = false;
+    size_t bytesSent = 0;
 
     bool init() override { return true; }
-
     bool available() override { return packetWaiting; }
 
     void receive(uint8_t* data, size_t len) override {
@@ -18,14 +18,11 @@ public:
         packetWaiting = false;
     }
 
-    bool send(const uint8_t* data, size_t len) override {
-        std::cout << "[MOCK RADIO] sending " << len << " bytes" << std::endl;
+    bool send(const uint8_t*, size_t len) override {
+        bytesSent += len;
         return true;
     }
 
-    /// For tests: pretends a packet was received.
-    void simulateIncomingPacket(const char* message) {
-        std::strncpy((char*)packet, message, sizeof(packet));
-        packetWaiting = true;
-    }
+    /// Pretends a 32-byte packet just arrived.
+    void deliver() { packetWaiting = true; }
 };

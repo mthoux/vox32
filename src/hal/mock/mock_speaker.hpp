@@ -1,18 +1,14 @@
 #pragma once
 
 #include "hal/interfaces/i_speaker.hpp"
-#include <iostream>
 
+/// @brief Fake speaker for tests: counts what it is asked to play.
 class MockSpeaker : public ISpeaker {
 public:
-    size_t totalSamplesPlayed = 0; // check it in tests
+    size_t samplesPlayed = 0;
+    int stopCount = 0;
 
     bool init() override { return true; }
-
-    void play(const int16_t* samples, size_t count) override {
-        totalSamplesPlayed += count;
-        std::cout << "[MOCK SPEAKER] playing " << count << " samples" << std::endl;
-    }
-
-    void stop() override { std::cout << "[MOCK SPEAKER] stopped" << std::endl; }
+    void play(const int16_t*, size_t count) override { samplesPlayed += count; }
+    void stop() override { stopCount++; }
 };

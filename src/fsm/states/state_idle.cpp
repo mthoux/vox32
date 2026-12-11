@@ -3,9 +3,9 @@
 #include "state_idle.hpp"
 #include "../controller.hpp"
 
-void StateIdle::enter(Controller& controller) {}
+void StateIdle::enter(Controller&) {}
 
-void StateIdle::update(Controller& controller, float dt) {
+void StateIdle::update(Controller& controller, float) {
 
     if(controller.getPanel().isButtonPressed()) {
         controller.changeState(StateTx::getInstance());
@@ -18,4 +18,4 @@ void StateIdle::update(Controller& controller, float dt) {
     }
 }
 
-void StateIdle::exit(Controller& controller) {}
+void StateIdle::exit(Controller&) {}
