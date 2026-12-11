@@ -39,7 +39,10 @@ public:
     bool send(const uint8_t* data, size_t len) override {
         if (!ready) return false;
         rf24.stopListening();
-        bool success = rf24.write(data, len);
+        bool success = true;
+        for (size_t i = 0; i < len; i += 32) { // an NRF24 packet is 32 bytes max
+            if (!rf24.write(data + i, min(len - i, (size_t)32))) success = false;
+        }
         rf24.startListening();
         return success;
     }

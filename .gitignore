@@ -5,3 +5,4 @@ TODO
 old/
 assets/
 recordings/
+__pycache__/

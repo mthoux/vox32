@@ -21,7 +21,7 @@ public:
         config.bits_per_sample = I2S_BITS_PER_SAMPLE_16BIT;
         config.channel_format = I2S_CHANNEL_FMT_RIGHT_LEFT;
         config.communication_format = I2S_COMM_FORMAT_STAND_I2S;
-        config.dma_buf_count = 4;
+        config.dma_buf_count = 8;
         config.dma_buf_len = 256;
         config.tx_desc_auto_clear = true; // silence when there is nothing to play
 

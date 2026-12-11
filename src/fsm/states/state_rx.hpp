@@ -17,4 +17,6 @@ public:
 
 private:
     StateRx() = default;
+
+    float silence = 0; // seconds since the last packet
 };
