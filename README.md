@@ -63,6 +63,8 @@ The firmware is a state machine with three states:
 
 The hardware is hidden behind interfaces, so the logic can also run on a computer with fake devices (mocks).
 
+👉 Details in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
 ```
 src/
 ├── main.cpp           creates the devices and runs the state machine
