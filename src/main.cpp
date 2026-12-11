@@ -12,7 +12,7 @@
 #include "hal/esp32/esp32_output.hpp"
 #include "hal/esp32/esp32_radio.hpp"
 #include "hal/esp32/esp32_micro.hpp"
-#include "hal/mock/mock_speaker.hpp"
+#include "hal/esp32/esp32_speaker.hpp"
 
 // 1. Instantiate physical NRF24 hardware instance
 RF24 hardwareRadio(PIN_CE, PIN_SPI_CSN);
@@ -22,10 +22,10 @@ Esp32Input  espInput(PIN_BTN);
 Esp32Output espOutput(PIN_BLUE_LED, PIN_GREEN_LED);
 Esp32Radio  espRadio(hardwareRadio);
 Esp32Micro  espMicro(PIN_I2S_SCK, PIN_WS, PIN_SD);
-MockSpeaker mockSpeaker;
+Esp32Speaker espSpeaker(PIN_BCLK, PIN_LRC, PIN_DIN);
 
 // 3. Inject dependencies into Controller
-Controller controller(espInput, espOutput, espRadio, espMicro, mockSpeaker);
+Controller controller(espInput, espOutput, espRadio, espMicro, espSpeaker);
 
 const byte radioAddress[6] = "00001";
 
@@ -66,6 +66,7 @@ void setup() {
     }
 
     espMicro.init();
+    espSpeaker.init();
 
     // Initialize FSM in IDLE state
     controller.init(StateIdle::getInstance());
