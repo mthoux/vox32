@@ -7,7 +7,7 @@
 /// @brief MAX98357A I2S amplifier, on I2S_NUM_1 (I2S_NUM_0 is the microphone).
 class Esp32Speaker : public ISpeaker {
 private:
-    static constexpr int VOLUME = 8; // the mic is quiet
+    static constexpr int VOLUME = 4; // the mic is quiet
 
     uint8_t bclkPin, lrcPin, dinPin;
 

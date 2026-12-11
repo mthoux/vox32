@@ -24,6 +24,8 @@ public:
         rf24.setPALevel(RF24_PA_LOW);
         rf24.setAutoAck(false); // live audio: a late packet is useless, never resend
         rf24.setRetries(0, 0);
+        // rf24.setChannel(2);           // 2402 MHz, below Wi-Fi channel 1
+        // rf24.setDataRate(RF24_2MBPS); // packets spend half as long in the air
 
         // Both units use the same address, so each one hears the other
         const uint8_t address[6] = "00001";
