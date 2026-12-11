@@ -158,4 +158,3 @@ The state machine only sees the interfaces. So it can run **on a computer** with
 - **Crackling.** 1000 packets per second with no retransmission: each lost packet makes a small click, and the receiver joins the pieces without knowing one is missing.
 - **No compression.** Raw sound is 32 KB/s. With ADPCM ([`lib/adpcm`](../lib/adpcm)) it would be 4 times fewer packets, so fewer losses.
 - **One address.** If both people press at the same time, they jam each other.
-- **Logs.** `std::cout` in the controller writes to the serial port on every state change. It is slow (around a millisecond) and can be enough to miss a packet when entering RX.

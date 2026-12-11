@@ -1,10 +1,7 @@
 #include "controller.hpp"
-#include <iostream>
 
 void Controller::init(State& initialState) {
     currentState = &initialState;
-    
-    std::cout << "[CONTROLLER] Initial state: " << currentState->getName() << std::endl;
     currentState->enter(*this);
 }
 
@@ -20,8 +17,6 @@ void Controller::changeState(State& newState) {
     if (currentState) currentState->exit(*this);
 
     currentState = &newState;
-
-    std::cout << "[CONTROLLER] Switched to state: " << currentState->getName() << std::endl;
 
     if (currentState) currentState->enter(*this);
 }
