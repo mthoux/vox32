@@ -1,4 +1,4 @@
-#include "adpcm.h"
+#include "adpcm.hpp"
 
 // Tables de constantes officielles de la norme IMA ADPCM
 static const int indexTable[16] = {
