@@ -5,11 +5,6 @@
 # macOS
 .DS_Store
 
-# Python (tools/)
-__pycache__/
-*.pyc
-
-
 # Audio recorded from the walkie-talkie
 recordings/
 *.raw

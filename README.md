@@ -47,7 +47,7 @@ Per unit:
 | | SCK | 18 |
 | | MOSI | 23 |
 | | MISO | 19 |
-| **Button** | | 21, GND |
+| **Button** | | 21 |
 | **Blue LED** | (with resistor) | 16 |
 | **Green LED** | (with resistor) | 17 |
 
@@ -73,7 +73,7 @@ src/
     └── mock/          fake hardware, for tests on a computer
 lib/adpcm/             audio compression (not used yet)
 test/                  tests on a computer
-tools/                 scripts
+tools/                 upload fix for macOS
 ```
 
 ## Build and upload
@@ -86,4 +86,4 @@ pio run -t upload
 
 Flash the same firmware on both units.
 
-> **macOS:** the built-in CP2102 USB driver refuses the usual way of setting the serial speed. `tools/pio_upload.py` makes the upload go through `tools/mac_serial.py`, which works around it.
+> **macOS:** the built-in CP2102 USB driver refuses the usual way of setting the serial speed. [`tools/mac_upload.py`](tools/mac_upload.py) works around it, automatically.
